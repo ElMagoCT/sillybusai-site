@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome extension privacy policy · 0.24 — SillyBus AI</title>
+<meta name="description" content="How the SillyBus AI Chrome extension handles schoolwork, sign-in, confirmation emails, AI requests and reminders.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap narrow doc">
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="46" height="32">SillyBus AI</a>
+  <div class="nav-links"><a href="guide.html">Guide</a></div>
+</nav>
+
+<h1>Chrome extension privacy policy</h1>
+<p class="updated">6 December 2026 · SillyBus AI 0.24, beginning with version 0.24.0.0</p>
+<p class="lede">SillyBus reads schoolwork in Chrome and saves your board in your browser profile. Asking for AI help, signing in, or turning on account sync shares the information described below.</p>
+
+<h2>Schoolwork and calendars</h2>
+<p>SillyBus reads assignments, grades, schedules and teacher materials from supported school sites using the school sign-ins already held by Chrome. Sources include Canvas courses, discussions and linked files, teacher Google Docs and Drive files, Veracross schedules and grades, AP Classroom and Albert.io assignments, and public AP course materials. When you link Google Classroom, the reader imports assignment information visible on the pages you open. Accessing a source sends a request to that source using your browser session. SillyBus does not ask for your school password or send your school sign-in cookies to its servers.</p>
+<p>Using <strong>Link this page</strong> gives SillyBus access to the selected tab to save schoolwork, a class link, a personal task, an event or a calendar. For a calendar it may request permission to read the calendar’s host. Feed addresses are kept locally and sent to the host to fetch the calendar. Linked Google calendars use Google Calendar’s export with your existing sign-in. Calendar events on your board can be included in optional account sync.</p>
+<p>If you enable Canvas file submission and confirm the assignment and file, your browser sends that file directly to your school’s Canvas. A personal completion checkmark records what you mark on the board. It does not send a file.</p>
+
+<h2>What your browser saves</h2>
+<p>Your Chrome profile stores your schoolwork, grades, calendar, class settings, planning notes, completion marks, work timers, saved conversations, chat memories and an automatic local backup. Workspace keeps its imported copies and notes in separate local storage. You can export a backup in Options. You can review and remove saved chat memories in the Memory drawer. Removing the extension clears its local storage. Exported files and any previously synced account copy have their own lifetimes.</p>
+
+<h2>Sign-in and confirmation emails</h2>
+<p>The SillyBus account service on Cloudflare uses your email and authentication records to manage your account. Where <strong>Continue with Google</strong> is available, choosing it opens Google’s sign-in through Chrome’s identity permission. The requested scopes are <code>openid</code> and <code>email</code>. Google supplies an account identifier and verified email. The server checks the response and keeps a binding between your SillyBus account and the Google identifier. Google tokens are discarded after validation. This sign-in does not give SillyBus access to your Gmail inbox.</p>
+<p>To finish this sign-in, the service provides your email address and a six-digit confirmation code to Zoho ZeptoMail for delivery. A code works once, expires after ten minutes, and permits up to five attempts. The server keeps a keyed hash of the code for verification and uses temporary counters derived from the connection IP address and email to limit repeated attempts. An account session is issued after confirmation. Automated account messages, including recovery emails, can come from <strong>no.response@sillybusai.com</strong>. Replies and support requests go to the contact address below.</p>
+
+<h2>AI questions, class materials and voice</h2>
+<p>When you use chat, study guides, class learning, a deadline check or another AI feature, SillyBus sends the question and relevant context to the configured AI provider. That can include assignment titles, instructions and links, class materials, selected notes, study preferences, attached images, recent messages and saved memories. The context SillyBus assembles excludes grade records. Anything you type or attach yourself may contain personal information.</p>
+<p>The included AI sends requests through the SillyBus relay at <code>better-gmail-api.jomonkey22.workers.dev</code> on Cloudflare to Anthropic. The relay is designed to retain an installation identifier, account email when applicable, first-use dates, usage cost and subscription status for access and billing. It does not keep prompt and reply text as usage records. If you choose your own Anthropic API key, the extension stores it locally and uses it for direct requests to Anthropic. Anthropic handles the requests it receives under its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</p>
+<p>Voice chat starts when you select it. Your browser’s speech recognition service may process microphone audio online. The recognized words go through the same chat service as a typed question. The browser can read the response aloud. SillyBus does not store microphone recordings.</p>
+
+<h2>Optional account sync</h2>
+<p>Turning on <strong>Sync schoolwork to my account</strong> sends a copy of selected homework, assignment details and links, grades, schedules and calendar events to <code>sillybus-accounts.jomonkey22.workers.dev</code>. Cloudflare D1 stores it under your account so you can open it on another device. While the dashboard is open it checks for changes about once a minute. The copy excludes school credentials, cookies, API keys, configuration, raw source cells, known credential parameters in links, chat history, memories, photos and complete local backups.</p>
+<p>Turning off sync stops new uploads. To request removal of account data already stored by SillyBus, contact the developer below.</p>
+
+<h2>Reminders and site activity</h2>
+<p>With your permission, Chrome notifications show counts of schoolwork and upcoming assessments. A local snapshot stores dates, completion state, work category, school time zone and freshness information. It leaves out assignment names, grades, notes, links and credentials. The toolbar uses the same snapshot. Signing out clears it. Notifications require Chrome to be running.</p>
+<p>If you enable Focus reminders, Chrome asks for access to the sites you choose. SillyBus uses tab visibility and focus to count active time on those sites. A local counter and reminder state tell it when to show a dismissible reminder. It does not collect a browsing history, page posts, or videos for this feature. Turning Focus off removes its selected-site permissions.</p>
+
+<h2>Other connections and permissions</h2>
+<p>Local storage and unlimited storage keep the board and backup. Scripting runs bundled readers and reminders. Active-tab access supports actions you start from the toolbar. Alarms schedule refresh and reminder checks. School and calendar host permissions let Chrome retrieve the material you connect. The dashboard may periodically check Canvas and Veracross sign-in state. If you enable a pinned background dashboard, it can refresh while Chrome is running. Requests for typefaces from Google Fonts reveal the connection IP address to Google.</p>
+<p>If you use a paid checkout when available, the checkout provider receives payment details. The SillyBus account service uses your email and records subscription status and limited payment, refund or dispute identifiers to manage plan access. Card details are entered at the provider. See the provider shown at checkout, such as <a href="https://www.paddle.com/legal/privacy">Paddle</a>.</p>
+<p>If you use the extension’s feedback form, it prepares an email draft with your message and optional reply address. The recipient is shown before you choose whether to send it through your mail app.</p>
+
+<h2>Data use and contact</h2>
+<p>SillyBus uses the data described here to provide schoolwork planning, AI assistance, account access, billing and related features you choose. SillyBus does not sell your data, target advertising with it or use it to determine creditworthiness or make lending decisions. The school-page readers have no behavioral analytics or crash telemetry.</p>
+<p>Email <a href="mailto:info@sillybusai.com">info@sillybusai.com</a> to ask about data use or request removal of service-held records. This policy applies to the 0.24 series of the Chrome extension. The <a href="privacy.html">privacy policy for earlier versions</a> remains available.</p>
+<footer class="site"><a href="./">SillyBus AI</a> · Chrome extension privacy policy · 0.24</footer>
+</main>
+</body>
+</html>
